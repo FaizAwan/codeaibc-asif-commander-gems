@@ -1,2 +1,5 @@
-# codeaibc-asif-commander-gems
-COMMANDER GEMS by Asif
+# COMMANDER GEMS
+
+Built by **Asif** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/asif/commander-gems/

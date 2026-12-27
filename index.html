@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER GEMS — Jewellery, Commander City</title>
+<meta name="description" content="COMMANDER GEMS — premium gold and diamond jewellery in Commander City. Bridal sets, solitaire rings, jhumkas and bangles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#060504; --coal:#0d0b08; --panel:#14110b;
+  --gold:#c9a24b; --gold-2:#e8c877; --gold-3:#8a6d2a;
+  --cream:#f3e9d2; --muted:#b8a888; --line:rgba(201,162,75,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:Jost,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;min-height:44px}
+::selection{background:var(--gold);color:#000}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(6,5,4,.88),rgba(6,5,4,0));pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{font-family:Cinzel,serif;font-weight:700;letter-spacing:.22em;font-size:15px;color:var(--cream);text-decoration:none;line-height:1.25}
+.brand small{display:block;font-family:Jost,sans-serif;font-weight:400;letter-spacing:.34em;font-size:9px;color:var(--gold-2)}
+.cart-btn{background:rgba(20,17,11,.82);border:1px solid var(--line);color:var(--cream);border-radius:999px;
+  padding:10px 18px;letter-spacing:.14em;font-size:13px;backdrop-filter:blur(8px)}
+.cart-btn b{color:var(--gold-2)}
+
+/* ---------- pinned 3D hero ---------- */
+.hero-scroll{height:340vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;overflow:hidden;background:
+  radial-gradient(90% 60% at 50% 42%,#241b0d 0%,#0d0b08 55%,#060504 100%)}
+.hero-glow{position:absolute;left:50%;top:46%;width:78vmin;height:78vmin;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(232,200,119,.22),rgba(232,200,119,0) 65%);pointer-events:none}
+.giant{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;will-change:transform,opacity}
+.giant .over{font-family:Cinzel,serif;font-weight:500;letter-spacing:.58em;text-indent:.58em;
+  font-size:clamp(15px,4.4vw,44px);color:var(--gold-2)}
+.giant .main{font-family:Cinzel,serif;font-weight:900;line-height:.92;letter-spacing:.04em;
+  font-size:clamp(88px,27vw,400px);
+  background:linear-gradient(180deg,#f6e3ae 0%,#c9a24b 48%,#7d5f22 78%,#e8c877 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.giant .under{letter-spacing:.5em;text-indent:.5em;font-size:clamp(10px,2.6vw,15px);color:var(--muted);margin-top:14px}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;will-change:transform,opacity}
+#imgNecklace{object-position:66% 55%;transform-origin:66% 55%}
+#imgRing{object-position:52% 50%;transform-origin:52% 50%;opacity:0}
+.hero-vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.75) 100%),
+             linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 72%,rgba(6,5,4,.92))}
+.hero-cap{position:absolute;left:0;right:0;bottom:calc(13.5svh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  text-align:center;padding:0 20px;pointer-events:none}
+.hero-cap h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(24px,6vw,46px);letter-spacing:.08em}
+.hero-cap p{color:var(--muted);letter-spacing:.28em;font-size:clamp(10px,2.8vw,13px);margin-top:8px;text-transform:uppercase}
+.scroll-cue{position:absolute;left:50%;bottom:calc(3.2svh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%);color:var(--gold-2);letter-spacing:.34em;font-size:10px;text-align:center;pointer-events:none}
+.scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;
+  background:linear-gradient(180deg,var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+.hero-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(201,162,75,.15)}
+.hero-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-3),var(--gold-2))}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff3d0;pointer-events:none;
+  box-shadow:0 0 14px 4px rgba(232,200,119,.75);animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--coal);overflow:hidden;padding:14px 0;white-space:nowrap}
+.marquee-track{display:inline-block;animation:slide 26s linear infinite;font-family:Cinzel,serif;
+  letter-spacing:.34em;font-size:14px;color:var(--gold-2)}
+.marquee-track span{margin:0 26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:34px}
+.sec-head h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(34px,7.5vw,72px);line-height:1.02}
+.sec-head h2 em{font-style:normal;color:var(--gold-2)}
+.sec-head p{color:var(--muted);max-width:340px;font-size:16px;line-height:1.55;font-weight:300}
+.drag-hint{letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase}
+
+/* ---------- collections drag ---------- */
+.rail{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 22px;cursor:grab;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 min(78vw,340px);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;overflow:hidden;user-select:none}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:#000}
+.card .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .body{padding:18px 18px 20px}
+.card .cat{letter-spacing:.3em;font-size:10px;color:var(--gold);text-transform:uppercase}
+.card h3{font-family:Cinzel,serif;font-size:21px;font-weight:700;margin:7px 0 4px}
+.card .desc{color:var(--muted);font-weight:300;font-size:14.5px;line-height:1.5;min-height:44px}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.price{font-size:18px;font-weight:500;color:var(--gold-2)}
+.price small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.add{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1c1405;border:0;border-radius:999px;
+  padding:11px 20px;font-weight:600;letter-spacing:.08em;font-size:14px}
+.add:active{transform:scale(.97)}
+
+/* ---------- craft ---------- */
+.craft{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;background:
+  radial-gradient(80% 90% at 85% 10%,#1d160b 0%,var(--black) 60%)}
+@media(min-width:860px){.craft{grid-template-columns:1.05fr .95fr}}
+.craft .ph{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.craft .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.craft h2{font-family:Cinzel,serif;font-size:clamp(32px,6.5vw,60px);line-height:1.08;font-weight:700}
+.craft h2 em{font-style:normal;color:var(--gold-2)}
+.craft .lead{color:var(--muted);font-weight:300;font-size:17px;line-height:1.65;margin:18px 0 28px;max-width:520px}
+.points{display:grid;gap:0}
+.point{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.point:last-child{border-bottom:1px solid var(--line)}
+.point .no{font-family:Cinzel,serif;color:var(--gold);font-size:15px;padding-top:3px}
+.point h3{font-family:Cinzel,serif;font-size:18px;letter-spacing:.04em}
+.point p{color:var(--muted);font-weight:300;line-height:1.55;margin-top:4px}
+
+/* ---------- visit / footer ---------- */
+.visit{text-align:center;background:var(--coal);border-top:1px solid var(--line)}
+.visit .big{font-family:Cinzel,serif;font-weight:900;font-size:clamp(40px,11vw,130px);line-height:1;
+  background:linear-gradient(180deg,#f6e3ae,#c9a24b 55%,#7d5f22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.visit p{color:var(--muted);font-weight:300;line-height:1.65;max-width:520px;margin:20px auto 0}
+.visit .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:10px 18px;letter-spacing:.14em;font-size:12.5px;color:var(--cream)}
+footer{padding:26px clamp(18px,5vw,64px) calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--muted);font-size:13px;
+  border-top:1px solid var(--line);background:var(--coal)}
+footer .fbrand{font-family:Cinzel,serif;letter-spacing:.22em;color:var(--cream)}
+
+/* ---------- cart drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.66);opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(92vw,400px);z-index:61;background:#100d08;
+  border-left:1px solid var(--line);transform:translateX(105%);visibility:hidden;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;
+  display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer header h2{font-family:Cinzel,serif;font-size:20px;letter-spacing:.1em}
+.drawer header h2 small{display:block;font-family:Jost,sans-serif;font-size:10px;letter-spacing:.3em;color:var(--gold);margin-top:3px}
+.close{background:none;border:1px solid var(--line);color:var(--cream);border-radius:50%;width:44px;height:44px;font-size:18px}
+.items{flex:1;overflow-y:auto;padding:16px 22px}
+.empty{color:var(--muted);font-weight:300;text-align:center;padding:44px 10px;line-height:1.6}
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(201,162,75,.16)}
+.item img{width:64px;height:76px;object-fit:cover;border-radius:10px}
+.item h3{font-family:Cinzel,serif;font-size:15.5px}
+.item .ip{color:var(--gold-2);font-size:14.5px;margin-top:3px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:9px}
+.qty button{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);
+  background:none;color:var(--cream);font-size:16px;line-height:1}
+.remove{background:none;border:0;color:var(--muted);font-size:12.5px;letter-spacing:.06em;padding:6px 0 6px 4px;text-decoration:underline;white-space:nowrap;margin-left:auto}
+.drawer footer{display:block;border-top:1px solid var(--line);padding:18px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#100d08}
+.total{display:flex;justify-content:space-between;font-size:18px;margin-bottom:4px}
+.total b{color:var(--gold-2)}
+.demo-note{color:var(--muted);font-size:12.5px;font-weight:300;margin-bottom:14px}
+.checkout{width:100%;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1c1405;border:0;
+  border-radius:999px;padding:15px;font-weight:600;letter-spacing:.12em;font-size:15px}
+.checkout:disabled{opacity:.4}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);z-index:70;background:#1d180e;border:1px solid var(--gold);color:var(--cream);
+  border-radius:999px;padding:13px 24px;font-size:14.5px;transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 18px 44px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.spark,.scroll-cue::after{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="#top">COMMANDER GEMS<small>COMMANDER CITY</small></a>
+  <button class="cart-btn" id="openCart" aria-label="Open cart">Cart · <b id="cartCount">0</b></button>
+</div>
+
+<!-- Pinned scroll: camera dives into the diamond, then the ring -->
+<div class="hero-scroll" id="top">
+  <div class="hero" id="hero">
+    <div class="hero-glow"></div>
+    <div class="giant" id="giant">
+      <div class="over">COMMANDER</div>
+      <div class="main">GEMS</div>
+      <div class="under">GOLD · DIAMOND · BRIDAL</div>
+    </div>
+    <img class="hero-img" id="imgNecklace" src="__IMG0__" alt="Gold chain necklace with a round solitaire diamond pendant on black silk" fetchpriority="high">
+    <img class="hero-img" id="imgRing" src="__IMG1__" alt="Gold solitaire diamond ring glowing on black silk">
+    <div class="hero-vignette"></div>
+    <span class="spark" style="left:22%;top:30%"></span>
+    <span class="spark" style="left:78%;top:24%;animation-delay:.7s"></span>
+    <span class="spark" style="left:64%;top:66%;animation-delay:1.3s"></span>
+    <span class="spark" style="left:30%;top:72%;animation-delay:1.9s"></span>
+    <div class="hero-cap">
+      <h1 id="capTitle">The Solitaire Pendant</h1>
+      <p id="capSub">Scroll — step inside the diamond</p>
+    </div>
+    <div class="scroll-cue" id="scrollCue">SCROLL</div>
+    <div class="hero-progress"><i id="heroBar"></i></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<section id="collections">
+  <div class="sec-head">
+    <h2>The <em>Collections</em></h2>
+    <div>
+      <p>Bridal sets, solitaires, jhumkas and bangles — drag through the showcase and add your favourites.</p>
+      <p class="drag-hint" style="margin-top:12px">← Drag to explore →</p>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="craft">
+  <div class="ph"><img src="__IMG2__" alt="Ornate gold jhumka earrings with fine filigree on black silk" loading="lazy"></div>
+  <div>
+    <h2>Heirlooms,<br>made to be <em>worn daily</em></h2>
+    <p class="lead">From a bride's first set to the ring she never takes off — every COMMANDER GEMS piece is finished by hand, polished to a mirror shine, and made to be passed down.</p>
+    <div class="points">
+      <div class="point"><span class="no">I</span><div><h3>Hand-finished gold</h3><p>Filigree, granulation and polish done by master karigars, checked piece by piece.</p></div></div>
+      <div class="point"><span class="no">II</span><div><h3>Made to order</h3><p>Choose your design, stone and size — your piece is crafted for you, not pulled off a shelf.</p></div></div>
+      <div class="point"><span class="no">III</span><div><h3>Exchange &amp; polish</h3><p>Old gold exchange, resizing and lifetime polishing care at our Commander City studio.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="big">COMMANDER<br>GEMS</div>
+  <p>Visit the studio in Commander City to try the collections in person — bridal appointments, custom orders and old-gold exchange, all under one roof.</p>
+  <div class="chips">
+    <span class="chip">Commander City</span>
+    <span class="chip">Bridal Appointments</span>
+    <span class="chip">Custom Orders</span>
+    <span class="chip">Old Gold Exchange</span>
+  </div>
+</section>
+
+<footer>
+  <span class="fbrand">COMMANDER GEMS</span>
+  <span>Demo showcase — all prices are demo prices in PKR.</span>
+  <span>Commander City</span>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <header>
+    <h2>Your Cart<small>DEMO · PRICES IN PKR</small></h2>
+    <button class="close" id="closeCart" aria-label="Close cart">✕</button>
+  </header>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="total"><span>Total</span><b id="total">PKR 0</b></div>
+    <p class="demo-note" id="demoNote">Demo prices only — this showcase does not take real orders or payments.</p>
+    <button class="checkout" id="checkout" disabled>Demo Checkout</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var PRODUCTS=[
+ {id:"bridal", cat:"Bridal", name:"Noor Bridal Set", desc:"Necklace, jhumkas and tikka with pearls and black drops — the full baraat look.", price:485000, img:"__IMG3__", alt:"Gold bridal jewellery set with pearls and black bead drops"},
+ {id:"ring", cat:"Solitaire", name:"Solitaire Ring", desc:"Round brilliant centre stone on a pavé gold band. The one-question ring.", price:285000, img:"__IMG1__", alt:"Gold solitaire diamond ring on black silk"},
+ {id:"pendant", cat:"Necklace", name:"Solitaire Pendant", desc:"A single brilliant diamond on a fine gold chain — light, caught and kept.", price:195000, img:"__IMG0__", alt:"Gold chain with round solitaire diamond pendant"},
+ {id:"jhumka", cat:"Earrings", name:"Filigree Jhumkas", desc:"Hand-cut filigree domes with ghungroo drops that move with every step.", price:145000, img:"__IMG2__", alt:"Ornate gold filigree jhumka earrings on black silk"},
+ {id:"bangles", cat:"Bangles", name:"Phool Bangles · Pair", desc:"Floral granulation and rope work on a matched pair of solid gold bangles.", price:320000, img:"__IMG4__", alt:"Pair of ornate gold bangles with floral detailing"}
+];
+function pkr(n){return "PKR "+n.toLocaleString("en-PK");}
+
+/* marquee */
+(function(){
+  var words=["BRIDAL SETS","SOLITAIRE RINGS","JHUMKAS","GOLD BANGLES","PENDANTS","COMMANDER CITY"];
+  var half=words.map(function(w){return "<span>"+w+" ✦</span>";}).join("");
+  document.getElementById("marqueeTrack").innerHTML=half+half;
+})();
+
+/* product rail */
+var rail=document.getElementById("rail");
+rail.innerHTML=PRODUCTS.map(function(p){
+  return '<article class="card"><div class="ph"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"></div>'+
+   '<div class="body"><div class="cat">'+p.cat+'</div><h3>'+p.name+'</h3><p class="desc">'+p.desc+'</p>'+
+   '<div class="row"><div class="price">'+pkr(p.price)+'<small>Demo price</small></div>'+
+   '<button class="add" data-add="'+p.id+'">Add to Cart</button></div></div></article>';
+}).join("");
+
+/* drag to scroll (mouse + touch via native overflow) */
+(function(){
+  var down=false,startX=0,startL=0,moved=false;
+  rail.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse")return;
+    down=true;moved=false;startX=e.clientX;startL=rail.scrollLeft;rail.classList.add("dragging");
+  });
+  window.addEventListener("pointermove",function(e){
+    if(!down)return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>6)moved=true;
+    rail.scrollLeft=startL-dx;
+  });
+  window.addEventListener("pointerup",function(){down=false;rail.classList.remove("dragging");});
+  rail.addEventListener("click",function(e){ if(moved){e.preventDefault();e.stopPropagation();moved=false;} },true);
+})();
+
+/* cart */
+var cart={};
+var drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),
+    itemsEl=document.getElementById("items"),totalEl=document.getElementById("total"),
+    countEl=document.getElementById("cartCount"),checkoutBtn=document.getElementById("checkout"),
+    toastEl=document.getElementById("toast"),toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2600);
+}
+function renderCart(){
+  var ids=Object.keys(cart),count=0,total=0;
+  if(!ids.length){
+    itemsEl.innerHTML='<p class="empty">Your cart is empty.<br>Drag through the collections and add a piece you love.</p>';
+  }else{
+    itemsEl.innerHTML=ids.map(function(id){
+      var p=PRODUCTS.filter(function(x){return x.id===id;})[0],q=cart[id];
+      count+=q;total+=p.price*q;
+      return '<div class="item"><img src="'+p.img+'" alt="'+p.alt+'"><div style="flex:1"><h3>'+p.name+'</h3>'+
+       '<div class="ip">'+pkr(p.price)+' <span style="color:var(--muted);font-size:11px">DEMO</span></div>'+
+       '<div class="qty"><button data-dec="'+id+'" aria-label="Decrease quantity">−</button><span>'+q+'</span>'+
+       '<button data-inc="'+id+'" aria-label="Increase quantity">+</button>'+
+       '<button class="remove" data-rem="'+id+'">Remove</button></div></div></div>';
+    }).join("");
+  }
+  countEl.textContent=count;totalEl.textContent=pkr(total);
+  checkoutBtn.disabled=!ids.length;
+}
+function openCart(){drawer.classList.add("open");scrim.classList.add("open");}
+function closeCart(){drawer.classList.remove("open");scrim.classList.remove("open");}
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+scrim.addEventListener("click",closeCart);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCart();});
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.add){
+    cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;renderCart();
+    var p=PRODUCTS.filter(function(x){return x.id===t.dataset.add;})[0];
+    toast(p.name+" added — "+pkr(p.price)+" (demo)");
+  }
+  if(t.dataset.inc){cart[t.dataset.inc]++;renderCart();}
+  if(t.dataset.dec){cart[t.dataset.dec]--;if(cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];renderCart();}
+  if(t.dataset.rem){delete cart[t.dataset.rem];renderCart();}
+});
+checkoutBtn.addEventListener("click",function(){
+  document.getElementById("demoNote").textContent="Demo only — no order was placed and no payment was taken. Visit us in Commander City to order for real.";
+  toast("Demo checkout — no order placed");
+});
+renderCart();
+
+/* pinned scroll camera: into the pendant diamond, then into the ring */
+(function(){
+  var wrap=document.querySelector(".hero-scroll"),
+      neck=document.getElementById("imgNecklace"),ring=document.getElementById("imgRing"),
+      giant=document.getElementById("giant"),bar=document.getElementById("heroBar"),
+      title=document.getElementById("capTitle"),sub=document.getElementById("capSub"),
+      cue=document.getElementById("scrollCue");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  function ease(t){return t*t*(3-2*t);}
+  var phase="";
+  function update(){
+    var r=wrap.getBoundingClientRect();
+    var total=wrap.offsetHeight-window.innerHeight;
+    var p=clamp(-r.top/Math.max(total,1));
+    if(reduced)p=0;
+    var dive=ease(clamp(p/0.52));            /* necklace dive */
+    var swap=ease(clamp((p-0.5)/0.16));      /* crossfade to ring */
+    var ringDive=ease(clamp((p-0.58)/0.42)); /* ring dive */
+    neck.style.transform="scale("+(1+dive*2.7)+") rotate("+(dive*-4)+"deg)";
+    neck.style.opacity=String(1-swap);
+    ring.style.opacity=String(swap);
+    ring.style.transform="scale("+(1.12+ringDive*1.7)+") rotate("+(ringDive*3)+"deg)";
+    giant.style.transform="translateY("+(-p*9)+"vh) scale("+(1+p*0.22)+")";
+    giant.style.opacity=String(1-clamp((p-0.42)/0.2)*0.82);
+    bar.style.width=(p*100)+"%";
+    cue.style.opacity=String(1-clamp(p/0.08));
+    var next=p<0.52?"pendant":"ring";
+    if(next!==phase){
+      phase=next;
+      if(next==="pendant"){title.textContent="The Solitaire Pendant";sub.textContent="Scroll — step inside the diamond";}
+      else{title.textContent="The Solitaire Ring";sub.textContent="One stone. One question. Commander City.";}
+    }
+  }
+  var ticking=false;
+  window.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(function(){update();ticking=false;});}
+  },{passive:true});
+  window.addEventListener("resize",update);
+  update();
+})();
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
